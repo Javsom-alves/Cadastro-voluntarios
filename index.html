@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro de Voluntários – Escola Comunitária</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #1a7a4a;
+      --green-light: #25a464;
+      --green-pale: #e8f5ee;
+      --yellow: #f5c842;
+      --dark: #0f1f16;
+      --gray: #6b7c72;
+      --border: #cde0d5;
+      --white: #f9fdf9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      letter-spacing: -0.3px;
+    }
+
+    header .logo span { color: var(--yellow); }
+
+    nav { display: flex; gap: 0.5rem; }
+
+    nav button {
+      background: none;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    nav button:hover, nav button.active {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #1a3d28 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em { color: var(--yellow); font-style: italic; }
+
+    .hero p {
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .hero-btn {
+      background: var(--yellow);
+      color: var(--dark);
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,200,66,0.4); }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 2rem;
+      background: var(--green-pale);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat .num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      color: var(--green);
+    }
+    .stat .label { font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* MAIN CONTENT */
+    main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+
+    /* FORM */
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 12px rgba(26,122,74,0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.82rem; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.4px; }
+
+    input, select, textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: var(--white);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--green); }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .btn-submit {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 0.85rem 2.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 1.2rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover { background: var(--green-light); transform: translateY(-1px); }
+
+    /* SUCCESS */
+    .toast {
+      display: none;
+      background: var(--green);
+      color: white;
+      padding: 0.9rem 1.5rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-weight: 500;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn { from { opacity:0; transform: translateY(-8px); } to { opacity:1; transform: translateY(0); } }
+
+    /* SEARCH */
+    .search-bar {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-bar input { flex: 1; min-width: 200px; }
+    .search-bar select { min-width: 180px; }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+    thead { background: var(--dark); color: white; }
+    thead th { padding: 0.85rem 1rem; text-align: left; font-weight: 500; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    tbody tr { border-bottom: 1px solid var(--green-pale); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--green-pale); }
+
+    td { padding: 0.85rem 1rem; color: var(--dark); vertical-align: middle; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-edu { background: #dbeafe; color: #1d4ed8; }
+    .badge-saude { background: #fce7f3; color: #be185d; }
+    .badge-tec { background: #ede9fe; color: #6d28d9; }
+    .badge-esporte { background: #fef3c7; color: #92400e; }
+    .badge-cultura { background: #d1fae5; color: #065f46; }
+    .badge-outro { background: #f3f4f6; color: #374151; }
+
+    .btn-del {
+      background: none;
+      border: 1px solid #fca5a5;
+      color: #ef4444;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+    }
+
+    .btn-del:hover { background: #ef4444; color: white; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--gray);
+    }
+
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+    /* TABS */
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+
+    .tab {
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--gray);
+      transition: all 0.2s;
+    }
+
+    .tab.active { background: var(--green); color: white; border-color: var(--green); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      nav button { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+      .stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Voluntários<span>.</span>Escola</div>
+  <nav>
+    <button class="active" onclick="showTab('cadastro', this)">Cadastrar</button>
+    <button onclick="showTab('lista', this)">Voluntários</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Cadastro de Voluntários<br><em>Escola Comunitária</em></h1>
+  <p>Sistema de organização e gestão de voluntários para projetos educacionais e atividades escolares.</p>
+  <button class="hero-btn" onclick="showTab('cadastro', document.querySelector('nav button'))">Cadastrar Voluntário</button>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="num" id="totalCount">0</div>
+    <div class="label">Voluntários</div>
+  </div>
+  <div class="stat">
+    <div class="num" id="areaCount">0</div>
+    <div class="label">Áreas de Atuação</div>
+  </div>
+  <div class="stat">
+    <div class="num" id="mesCount">0</div>
+    <div class="label">Cadastros este mês</div>
+  </div>
+</div>
+
+<main>
+  <!-- CADASTRO -->
+  <div class="view active" id="view-cadastro">
+    <h2 class="section-title">Novo Voluntário</h2>
+    <div class="card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome Completo *</label>
+          <input type="text" id="nome" placeholder="Ex: Maria da Silva" />
+        </div>
+        <div class="form-group">
+          <label>CPF</label>
+          <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" />
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="email" placeholder="exemplo@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Telefone *</label>
+          <input type="text" id="telefone" placeholder="(00) 00000-0000" maxlength="15" />
+        </div>
+        <div class="form-group">
+          <label>Área de Interesse *</label>
+          <select id="area">
+            <option value="">Selecione...</option>
+            <option value="Educação">Educação</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Tecnologia">Tecnologia</option>
+            <option value="Esporte">Esporte</option>
+            <option value="Cultura">Cultura e Arte</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Disponibilidade</label>
+          <select id="disponibilidade">
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+            <option value="Fins de semana">Fins de semana</option>
+            <option value="Qualquer horário">Qualquer horário</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Habilidades / Observações</label>
+          <textarea id="obs" placeholder="Descreva brevemente suas habilidades ou experiências relevantes..."></textarea>
+        </div>
+      </div>
+      <button class="btn-submit" onclick="cadastrar()">✓ Cadastrar Voluntário</button>
+      <div class="toast" id="toast">✓ Voluntário cadastrado com sucesso!</div>
+    </div>
+  </div>
+
+  <!-- LISTA -->
+  <div class="view" id="view-lista">
+    <h2 class="section-title">Voluntários Cadastrados</h2>
+
+    <div class="search-bar">
+      <input type="text" id="busca" placeholder="Buscar por nome..." oninput="renderTabela()" />
+      <select id="filtroArea" onchange="renderTabela()">
+        <option value="">Todas as áreas</option>
+        <option value="Educação">Educação</option>
+        <option value="Saúde">Saúde</option>
+        <option value="Tecnologia">Tecnologia</option>
+        <option value="Esporte">Esporte</option>
+        <option value="Cultura">Cultura e Arte</option>
+        <option value="Outro">Outro</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Área</th>
+            <th>Disponibilidade</th>
+            <th>Cadastro</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tabela-body"></tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="empty" style="display:none">
+      <div class="icon">👥</div>
+      <p>Nenhum voluntário encontrado.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Sistema de Cadastro de Voluntários · Atividade Extensionista II · UNINTER · Javsom Alves da Silva
+</footer>
+
+<script>
+  // ─── DADOS ───────────────────────────────────────────────
+  function getVoluntarios() {
+    try { return JSON.parse(localStorage.getItem('voluntarios') || '[]'); } catch { return []; }
+  }
+
+  function saveVoluntarios(v) {
+    localStorage.setItem('voluntarios', JSON.stringify(v));
+  }
+
+  // ─── TABS ────────────────────────────────────────────────
+  function showTab(tab, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+    if (tab === 'lista') renderTabela();
+    updateStats();
+  }
+
+  // ─── MÁSCARA CPF ─────────────────────────────────────────
+  document.getElementById('cpf').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length <= 11) {
+      v = v.replace(/(\d{3})(\d)/, '$1.$2')
+           .replace(/(\d{3})(\d)/, '$1.$2')
+           .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+    this.value = v;
+  });
+
+  document.getElementById('telefone').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length <= 11) {
+      v = v.replace(/(\d{2})(\d)/, '($1) $2')
+           .replace(/(\d{5})(\d)/, '$1-$2');
+    }
+    this.value = v;
+  });
+
+  // ─── CADASTRAR ───────────────────────────────────────────
+  function cadastrar() {
+    const nome = document.getElementById('nome').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const area = document.getElementById('area').value;
+
+    if (!nome || !telefone || !area) {
+      alert('Preencha os campos obrigatórios: Nome, Telefone e Área de Interesse.');
+      return;
+    }
+
+    const voluntario = {
+      id: Date.now(),
+      nome,
+      cpf: document.getElementById('cpf').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      telefone,
+      area,
+      disponibilidade: document.getElementById('disponibilidade').value,
+      obs: document.getElementById('obs').value.trim(),
+      data: new Date().toLocaleDateString('pt-BR')
+    };
+
+    const lista = getVoluntarios();
+    lista.push(voluntario);
+    saveVoluntarios(lista);
+
+    // limpar form
+    ['nome','cpf','email','telefone','obs'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('area').value = '';
+    document.getElementById('disponibilidade').value = 'Manhã';
+
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(() => toast.style.display = 'none', 3000);
+
+    updateStats();
+  }
+
+  // ─── BADGE ───────────────────────────────────────────────
+  const badgeMap = {
+    'Educação': 'edu', 'Saúde': 'saude', 'Tecnologia': 'tec',
+    'Esporte': 'esporte', 'Cultura': 'cultura', 'Outro': 'outro'
+  };
+
+  function badge(area) {
+    const cls = badgeMap[area] || 'outro';
+    return `<span class="badge badge-${cls}">${area}</span>`;
+  }
+
+  // ─── TABELA ──────────────────────────────────────────────
+  function renderTabela() {
+    const busca = document.getElementById('busca').value.toLowerCase();
+    const filtro = document.getElementById('filtroArea').value;
+    let lista = getVoluntarios().filter(v => {
+      const matchNome = v.nome.toLowerCase().includes(busca);
+      const matchArea = filtro ? v.area === filtro : true;
+      return matchNome && matchArea;
+    });
+
+    const tbody = document.getElementById('tabela-body');
+    const empty = document.getElementById('empty');
+
+    if (lista.length === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+
+    empty.style.display = 'none';
+    tbody.innerHTML = lista.map((v, i) => `
+      <tr>
+        <td style="color:var(--gray);font-size:0.8rem">${i+1}</td>
+        <td><strong>${v.nome}</strong>${v.email ? `<br><span style="font-size:0.78rem;color:var(--gray)">${v.email}</span>` : ''}</td>
+        <td>${v.telefone || '—'}</td>
+        <td>${badge(v.area)}</td>
+        <td style="font-size:0.85rem;color:var(--gray)">${v.disponibilidade}</td>
+        <td style="font-size:0.8rem;color:var(--gray)">${v.data}</td>
+        <td><button class="btn-del" onclick="deletar(${v.id})">Remover</button></td>
+      </tr>
+    `).join('');
+  }
+
+  // ─── DELETAR ─────────────────────────────────────────────
+  function deletar(id) {
+    if (!confirm('Remover este voluntário?')) return;
+    const lista = getVoluntarios().filter(v => v.id !== id);
+    saveVoluntarios(lista);
+    renderTabela();
+    updateStats();
+  }
+
+  // ─── STATS ───────────────────────────────────────────────
+  function updateStats() {
+    const lista = getVoluntarios();
+    document.getElementById('totalCount').textContent = lista.length;
+
+    const areas = new Set(lista.map(v => v.area));
+    document.getElementById('areaCount').textContent = areas.size;
+
+    const mesAtual = new Date().toLocaleDateString('pt-BR').slice(3);
+    const mesCadastros = lista.filter(v => v.data && v.data.slice(3) === mesAtual).length;
+    document.getElementById('mesCount').textContent = mesCadastros;
+  }
+
+  updateStats();
+</script>
+</body>
+</html>
